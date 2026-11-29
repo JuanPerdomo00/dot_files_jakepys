@@ -3,7 +3,7 @@ scan_timeout = 100
 command_timeout = 1000
 follow_symlinks = false
 add_newline = false
-palette = "vaporwave"
+palette = "gruvbox_dark"
 
 format = """
 $os\
@@ -20,21 +20,10 @@ $status\
 right_format = """$all"""
 
 
-[custom.nimble]
-# `nimble dump` is a hell.
-# 665ms to view the version of a .nimble project
-command = "grep '^version' *.nimble | head -1 | cut -d '\"' -f2"
-when = "ls *.nimble > /dev/null 2>&1"
-symbol = " "
-format = " [$symbol $output]($style) "
-style = "bold yellow"
-ignore_timeout = true
-
-
 [os]
 disabled = false
 format = "[$symbol]($style) "
-style = "bold blue"
+style = "bold green"
 
 
 [directory]
@@ -176,6 +165,7 @@ Alpine = ""
 Amazon = ""
 Android = ""
 Arch = "󰣇 "
+CachyOS = " "
 Artix = "  "
 CentOS = ""
 Debian = "󰣚"
